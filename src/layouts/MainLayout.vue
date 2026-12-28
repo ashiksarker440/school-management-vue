@@ -6,12 +6,14 @@
             @click="closeMobileSidebar"
         ></div>
 
-        <Sidebar @navigate="closeMobileSidebar" />
+        <Sidebar :show-workspace-user="!isTeacherLeaveArea" @navigate="closeMobileSidebar" />
 
         <div class="admin-main">
             <Navbar
                 :sidebar-expanded="sidebarExpanded"
+                :show-account-menu="!isTeacherLeaveArea"
                 @toggle-sidebar="toggleSidebar"
+                @logout="handleLogout"
             />
 
             <main class="dashboard-content">
@@ -25,11 +27,15 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute, useRouter } from 'vue-router'
+import { useStore } from 'vuex'
 import Sidebar from '../components/Sidebar.vue'
 import Navbar from '../components/Navbar.vue'
 import Footer from '../components/Footer.vue'
 
+const router = useRouter()
+const route = useRoute()
+const store = useStore()
 const isMini = ref(false)
 const isMobileOpen = ref(false)
 let breakpointQuery
@@ -37,6 +43,7 @@ let breakpointQuery
 const sidebarExpanded = computed(() => (
     isDesktop() ? !isMini.value : isMobileOpen.value
 ))
+const isTeacherLeaveArea = computed(() => route.path.startsWith('/teacher-leaves'))
 
 function isDesktop() {
     return window.matchMedia('(min-width: 992px)').matches
@@ -85,6 +92,16 @@ function closeMobileSidebar() {
 function handleBreakpointChange() {
     isMobileOpen.value = false
     syncSidebarState()
+}
+
+async function handleLogout() {
+    try {
+        await store.dispatch('logout')
+        await router.replace({ name: 'Login' })
+    } catch (error) {
+        console.error('The server could not confirm logout.', error)
+        await router.replace({ name: 'Login', query: { logoutError: '1' } })
+    }
 }
 
 onMounted(() => {

@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <div class="dropdown">
+                <div v-if="showAccountMenu" class="dropdown">
                     <button
                         class="profile-button dropdown-toggle"
                         type="button"
@@ -99,6 +99,10 @@ export default {
     name: 'Navbar',
     props: {
         sidebarExpanded: {
+            type: Boolean,
+            default: true
+        },
+        showAccountMenu: {
             type: Boolean,
             default: true
         }

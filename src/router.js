@@ -2,8 +2,14 @@ import { createWebHistory, createRouter } from "vue-router";
 
 const routes = [
     {
+        path: "/login",
+        name: "Login",
+        component: () => import("./views/auth/LoginView.vue"),
+        meta: { guestOnly: true }
+    },
+    {
         path: "/",
-        redirect: { name: "HostelDashboard" }
+        redirect: "/hostel/dashboard"
     },
     {
         path: "/about",
@@ -94,6 +100,70 @@ const routes = [
         path: "/hostel/beds/:id",
         name: "HostelBedShow",
         component: () => import("./views/hostel/beds/BedShow.vue")
+    },
+    {
+        path: "/hostel/allocations",
+        name: "HostelAllocationsIndex",
+        component: () => import("./views/hostel/allocations/AllocationIndex.vue")
+    },
+    {
+        path: "/hostel/allocations/create",
+        name: "HostelAllocationCreate",
+        component: () => import("./views/hostel/allocations/AllocationCreate.vue")
+    },
+    {
+        path: "/hostel/allocations/:id/edit",
+        name: "HostelAllocationEdit",
+        component: () => import("./views/hostel/allocations/AllocationEdit.vue")
+    },
+    {
+        path: "/hostel/allocations/:id",
+        name: "HostelAllocationShow",
+        component: () => import("./views/hostel/allocations/AllocationShow.vue")
+    },
+    {
+        path: "/hostel/fees",
+        name: "HostelFeesIndex",
+        component: () => import("./views/hostel/fees/HostelFeeIndex.vue")
+    },
+    {
+        path: "/hostel/fees/create",
+        name: "HostelFeeCreate",
+        component: () => import("./views/hostel/fees/HostelFeeCreate.vue")
+    },
+    {
+        path: "/hostel/fees/:id/edit",
+        name: "HostelFeeEdit",
+        component: () => import("./views/hostel/fees/HostelFeeEdit.vue")
+    },
+    {
+        path: "/hostel/fees/:id",
+        name: "HostelFeeShow",
+        component: () => import("./views/hostel/fees/HostelFeeShow.vue")
+    },
+    {
+        path: "/teacher-leaves",
+        name: "TeacherLeaveAdminDashboard",
+        component: () => import("./views/teacher-leaves/TeacherLeaveIndex.vue")
+    },
+    {
+        path: "/teacher-leaves/apply",
+        name: "TeacherLeaveCreate",
+        component: () => import("./views/teacher-leaves/TeacherLeaveCreate.vue")
+    },
+    {
+        path: "/teacher-leaves/status",
+        name: "TeacherLeaveStatus",
+        component: () => import("./views/teacher-leaves/TeacherLeaveStatus.vue")
+    },
+    {
+        path: "/teacher-leaves/admin-pin",
+        redirect: { name: "TeacherLeaveAdminDashboard" }
+    },
+    {
+        path: "/teacher-leaves/admin/:id",
+        name: "TeacherLeaveShow",
+        component: () => import("./views/teacher-leaves/TeacherLeaveShow.vue")
     },
     {
         path: "/:pathMatch(.*)*",

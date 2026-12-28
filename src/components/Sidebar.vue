@@ -29,7 +29,7 @@
             </RouterLink>
         </nav>
 
-        <div class="sidebar-user">
+        <div v-if="showWorkspaceUser" class="sidebar-user">
             <img class="avatar-img avatar-md sidebar-user-avatar" src="/assets/images/avatar/avatar.jpg"
                 alt="School Admin">
             <strong>School Admin</strong>
@@ -53,8 +53,13 @@ const navigation = [
     { label: 'Floors', path: '/hostel/floors', icon: 'bi-layers' },
     { label: 'Rooms', path: '/hostel/rooms', icon: 'bi-door-open' },
     { label: 'Beds', path: '/hostel/beds', icon: 'bi-grid-3x3-gap' },
+    { label: 'Allocations', path: '/hostel/allocations', icon: 'bi-person-check' },
+    { label: 'Hostel Fees', path: '/hostel/fees', icon: 'bi-cash-coin' },
     { label: 'Classes', path: '/classes', icon: 'bi-easel' },
     { label: 'Teachers', path: '/teachers', icon: 'bi-person-workspace' },
+    { label: 'Apply for Leave', path: '/teacher-leaves/apply', icon: 'bi-calendar2-plus' },
+    { label: 'Check Leave Status', path: '/teacher-leaves/status', icon: 'bi-search' },
+    { label: 'Teacher Leave Admin', path: '/teacher-leaves', icon: 'bi-calendar2-week' },
     { label: 'Departments', path: '/departments', icon: 'bi-building' },
     { label: 'Attendances', path: '/attendances', icon: 'bi-calendar-check' },
     { label: 'Designations', path: '/designations', icon: 'bi-award' },
@@ -74,6 +79,12 @@ const navigation = [
 
 export default {
     name: 'Sidebar',
+    props: {
+        showWorkspaceUser: {
+            type: Boolean,
+            default: true
+        }
+    },
     components: {
         RouterLink
     },

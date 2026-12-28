@@ -1,14 +1,11 @@
 <template>
-    <MainLayout />
+    <RouterView v-if="route.meta.guestOnly" />
+    <MainLayout v-else />
 </template>
 
-<script>
+<script setup>
+import { RouterView, useRoute } from 'vue-router'
 import MainLayout from './layouts/MainLayout.vue'
 
-export default {
-    name: 'App',
-    components: {
-        MainLayout
-    }
-}
+const route = useRoute()
 </script>

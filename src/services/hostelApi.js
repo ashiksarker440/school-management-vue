@@ -59,6 +59,9 @@ export const hostelApi = {
     bed(id) {
         return axios.get(`/hostel-beds/${encodeURIComponent(id)}`, requestConfig)
     },
+    availableBeds(params = {}) {
+        return axios.get('/hostel-beds/availability', { ...requestConfig, params })
+    },
     createBed(data) {
         return axios.post('/hostel-beds', data, requestConfig)
     },
@@ -71,8 +74,47 @@ export const hostelApi = {
     allocations(params = {}) {
         return axios.get('/hostel-allocations', { ...requestConfig, params })
     },
+    allocation(id) {
+        return axios.get(`/hostel-allocations/${encodeURIComponent(id)}`, requestConfig)
+    },
+    createAllocation(data) {
+        return axios.post('/hostel-allocations/check-in', data, requestConfig)
+    },
+    updateAllocation(id, data) {
+        return axios.put(`/hostel-allocations/${encodeURIComponent(id)}`, data, requestConfig)
+    },
+    deleteAllocation(id) {
+        return axios.delete(`/hostel-allocations/${encodeURIComponent(id)}`, requestConfig)
+    },
+    checkOutAllocation(id) {
+        return axios.post(`/hostel-allocations/${encodeURIComponent(id)}/check-out`, {}, requestConfig)
+    },
+    students() {
+        return axios.get('/students', requestConfig)
+    },
+    hostelFees(params = {}) {
+        return axios.get('/hostel-fees', { ...requestConfig, params })
+    },
+    hostelFee(id) {
+        return axios.get(`/hostel-fees/${encodeURIComponent(id)}`, requestConfig)
+    },
+    createHostelFee(data) {
+        return axios.post('/hostel-fees', data, requestConfig)
+    },
+    generateMonthlyHostelFees(data) {
+        return axios.post('/hostel-fees/generate-monthly', data, requestConfig)
+    },
+    updateHostelFee(id, data) {
+        return axios.put(`/hostel-fees/${encodeURIComponent(id)}`, data, requestConfig)
+    },
+    deleteHostelFee(id) {
+        return axios.delete(`/hostel-fees/${encodeURIComponent(id)}`, requestConfig)
+    },
     payments(params = {}) {
         return axios.get('/hostel-payments', { ...requestConfig, params })
+    },
+    createHostelPayment(data) {
+        return axios.post('/hostel-payments', data, requestConfig)
     },
     summary() {
         return axios.get('/hostel-reports/summary', requestConfig)
