@@ -98,7 +98,7 @@ function getRedirectTarget() {
     const redirect = route.query.redirect
     return typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
         ? redirect
-        : { name: 'HostelDashboard' }
+        : { name: 'Dashboard' }
 }
 
 async function submit() {
